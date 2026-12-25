@@ -1,16 +1,40 @@
-# america_score
+# America Score
 
-A new Flutter project.
+Application Flutter de gestion de scores pour le jeu de cartes **America** (Togo), avec suivi des manches, statistiques et partage de résultats.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+- Configuration de partie : joueurs, quota de points et mode de jeu (points cumulés ou manches)
+- Saisie des points par manche avec calcul automatique du score et des badges
+- Tableau de bord de partie, historique et statistiques globales
+- Partage du score sous forme de carte image
+- Synthèse vocale des annonces via `flutter_tts`
+- Stockage local persistant avec Isar
 
-A few resources to get you started if this is your first Flutter project:
+## Prérequis
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter SDK (`^3.9.0` / Dart 3)
+- Android Studio / Xcode selon la plateforme cible
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Installation
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run
+```
+
+## Génération des modèles Isar
+
+Les classes `*.g.dart` sont générées par `isar_generator` :
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+## Build de production
+
+```bash
+flutter build apk --release
+flutter build ios --release
+```
